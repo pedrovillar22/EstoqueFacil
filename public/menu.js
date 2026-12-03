@@ -22,8 +22,13 @@
     '<span class="logo">EstoqueFácil</span>' +
     '<nav id="menu-principal">' + itens + '</nav>' +
     '<span class="usuario" id="nome-usuario"></span>' +
-    '<button class="sair" id="botao-sair">Sair</button>';
+    '<button class="sair" id="botao-sair">Sair</button>' +
+    '<button class="hamburguer" id="botao-menu" aria-label="Abrir menu">☰</button>';
   document.body.insertBefore(topo, document.body.firstChild);
+
+  document.getElementById('botao-menu').addEventListener('click', () => {
+    document.getElementById('menu-principal').classList.toggle('aberto');
+  });
 
   fetch('/api/me')
     .then((r) => r.json())

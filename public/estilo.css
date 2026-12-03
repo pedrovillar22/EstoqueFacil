@@ -38,6 +38,17 @@ body {
 }
 .topo .sair:hover { background: rgba(255, 255, 255, 0.12); }
 
+/* Botão ☰ (só aparece no celular) */
+.hamburguer {
+  display: none;
+  background: transparent;
+  border: 1px solid #64748b;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 20px;
+  line-height: 1;
+}
+
 /* Conteúdo */
 .container { max-width: 960px; margin: 32px auto; padding: 0 24px; }
 h1 { margin: 0 0 20px; font-size: 24px; }
@@ -117,3 +128,45 @@ tbody tr:hover { background: #f8fafc; }
 .atalho:hover { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); }
 .atalho strong { display: block; font-size: 16px; margin-bottom: 4px; }
 .atalho span { font-size: 13px; color: #64748b; }
+
+/* ===== Ajustes para celular ===== */
+img, canvas, svg { max-width: 100%; height: auto; }
+input, select, button, textarea { font-size: 16px; }
+
+@media (max-width: 768px) {
+  body { overflow-x: hidden; }
+
+  /* menu do topo */
+  .topo { height: auto; flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+  .topo .logo { font-size: 17px; }
+  .topo .usuario {
+    margin-left: auto; max-width: 40%;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .topo .sair { min-height: 36px; padding: 6px 12px; }
+  .hamburguer { display: block; min-height: 36px; }
+  .topo nav {
+    order: 3; display: none; flex-direction: column;
+    flex: none; width: 100%; gap: 2px;
+  }
+  .topo nav.aberto { display: flex; }
+  .topo nav a { padding: 12px; font-size: 15px; }
+
+  /* conteúdo */
+  .container { margin: 16px auto; padding: 0 12px; }
+  h1 { font-size: 22px; margin-bottom: 14px; }
+  .card { padding: 16px; margin-bottom: 16px; }
+  .card.estreito { max-width: 100%; }
+
+  /* fácil de tocar */
+  input, select, button { min-height: 44px; }
+  .botoes { flex-wrap: wrap; }
+  .botoes button { flex: 1 1 auto; }
+
+  /* tabelas rolam para o lado em vez de estourar a tela */
+  table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  th, td { padding: 8px 10px; }
+
+  /* atalhos da tela inicial em uma coluna */
+  .atalhos { grid-template-columns: 1fr; }
+}
