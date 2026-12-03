@@ -16,6 +16,11 @@
 
   const itens = links.map(montarLink).join('');
 
+  // Marca a página no body (ex.: pagina-reposicao) para estilos específicos de cada tela
+  document.body.classList.add(
+    'pagina-' + (window.location.pathname.replace('/', '').replace('.html', '') || 'inicio')
+  );
+
   const topo = document.createElement('header');
   topo.className = 'topo';
   topo.innerHTML =
