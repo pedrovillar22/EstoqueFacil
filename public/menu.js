@@ -45,4 +45,19 @@
     await fetch('/api/logout', { method: 'POST' });
     window.location.href = '/login.html';
   });
+
+  // Coloca o nome da coluna em cada célula (usado só pelo layout em cartões no celular)
+  function rotularTabelas() {
+    document.querySelectorAll('table').forEach((tabela) => {
+      const nomes = Array.from(tabela.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+      tabela.querySelectorAll('tbody tr').forEach((linha) => {
+        Array.from(linha.children).forEach((celula, i) => {
+          if (celula.colSpan > 1 || celula.hasAttribute('data-label')) return;
+          celula.setAttribute('data-label', nomes[i] || '');
+        });
+      });
+    });
+  }
+  new MutationObserver(rotularTabelas).observe(document.body, { childList: true, subtree: true });
+  rotularTabelas();
 })();
