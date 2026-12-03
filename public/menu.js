@@ -16,14 +16,24 @@
 
   const itens = links.map(montarLink).join('');
 
+  // Marca a página no body (ex.: pagina-reposicao) para estilos específicos de cada tela
+  document.body.classList.add(
+    'pagina-' + (window.location.pathname.replace('/', '').replace('.html', '') || 'inicio')
+  );
+
   const topo = document.createElement('header');
   topo.className = 'topo';
   topo.innerHTML =
     '<span class="logo">EstoqueFácil</span>' +
     '<nav id="menu-principal">' + itens + '</nav>' +
     '<span class="usuario" id="nome-usuario"></span>' +
-    '<button class="sair" id="botao-sair">Sair</button>';
+    '<button class="sair" id="botao-sair">Sair</button>' +
+    '<button class="hamburguer" id="botao-menu" aria-label="Abrir menu">☰</button>';
   document.body.insertBefore(topo, document.body.firstChild);
+
+  document.getElementById('botao-menu').addEventListener('click', () => {
+    document.getElementById('menu-principal').classList.toggle('aberto');
+  });
 
   fetch('/api/me')
     .then((r) => r.json())
@@ -40,4 +50,19 @@
     await fetch('/api/logout', { method: 'POST' });
     window.location.href = '/login.html';
   });
+
+  // Coloca o nome da coluna em cada célula (usado só pelo layout em cartões no celular)
+  function rotularTabelas() {
+    document.querySelectorAll('table').forEach((tabela) => {
+      const nomes = Array.from(tabela.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+      tabela.querySelectorAll('tbody tr').forEach((linha) => {
+        Array.from(linha.children).forEach((celula, i) => {
+          if (celula.colSpan > 1 || celula.hasAttribute('data-label')) return;
+          celula.setAttribute('data-label', nomes[i] || '');
+        });
+      });
+    });
+  }
+  new MutationObserver(rotularTabelas).observe(document.body, { childList: true, subtree: true });
+  rotularTabelas();
 })();

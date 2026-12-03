@@ -38,6 +38,17 @@ body {
 }
 .topo .sair:hover { background: rgba(255, 255, 255, 0.12); }
 
+/* Botão ☰ (só aparece no celular) */
+.hamburguer {
+  display: none;
+  background: transparent;
+  border: 1px solid #64748b;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 20px;
+  line-height: 1;
+}
+
 /* Conteúdo */
 .container { max-width: 960px; margin: 32px auto; padding: 0 24px; }
 h1 { margin: 0 0 20px; font-size: 24px; }
@@ -117,3 +128,140 @@ tbody tr:hover { background: #f8fafc; }
 .atalho:hover { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); }
 .atalho strong { display: block; font-size: 16px; margin-bottom: 4px; }
 .atalho span { font-size: 13px; color: #64748b; }
+
+/* ===== Ajustes para celular (não afetam o computador) ===== */
+img, canvas, svg { max-width: 100%; height: auto; }
+input, select, button, textarea { font-size: 16px; }
+
+@media (max-width: 768px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+
+  /* menu do topo */
+  .topo { height: auto; flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+  .topo .logo { font-size: 17px; }
+  .topo .usuario {
+    margin-left: auto; max-width: 40%;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .topo .sair { min-height: 36px; padding: 6px 12px; }
+  .hamburguer { display: block; min-height: 36px; }
+  .topo nav {
+    order: 3; display: none; flex-direction: column;
+    flex: none; width: 100%; gap: 2px;
+  }
+  .topo nav.aberto { display: flex; }
+  .topo nav a { padding: 12px; font-size: 15px; }
+
+  /* conteúdo (min-width: 0 impede que qualquer filho empurre a tela para o lado) */
+  .container { margin: 16px auto; padding: 0 12px; min-width: 0; max-width: 100%; }
+  .container * { min-width: 0; }
+  h1 { font-size: 22px; margin-bottom: 14px; }
+  .card { padding: 16px; margin-bottom: 16px; max-width: 100%; }
+  .card.estreito { max-width: 100%; }
+
+  /* fácil de tocar */
+  input, select, button { min-height: 44px; }
+  input, select { min-width: 0; max-width: 100%; }
+  input[type="date"] { padding-left: 8px; padding-right: 8px; }
+  .botoes { flex-wrap: wrap; }
+  .botoes button { flex: 1 1 auto; }
+
+  /* filtros de período compactos (Dashboard e Histórico) */
+  .container .periodo .campos { gap: 10px; }
+  .container .periodo .campos > div { flex: 1 1 130px; min-width: 0; }
+  .container .filtros {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 10px;
+  }
+  .container .filtros > div { min-width: 0; }
+  .container .filtros > div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .container .atalhos span { flex: 0 0 100%; margin: 0; }
+  .container .atalhos button,
+  .container .periodo .atalho { min-height: 36px; padding: 6px 10px; font-size: 14px; }
+  .container .resumo-filtro { flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+  .container .resumo-filtro #contador { flex: 0 0 100%; }
+  .container .resumo-filtro .secundario { min-height: 36px; font-size: 14px; }
+
+  /* cartões do Dashboard em 2 colunas */
+  .container .resumo { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .container .resumo .card { padding: 12px 8px; }
+  .container .resumo .valor { font-size: 20px; }
+  .container .resumo .rotulo { font-size: 12px; }
+  .container .duas-colunas { grid-template-columns: 1fr; }
+
+  /* tabelas viram cartões: cada linha é um cartãozinho */
+  table, table tbody { display: block; width: 100%; }
+  table thead { display: none; }
+  table tr {
+    display: block;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    text-align: right;
+    white-space: normal;
+    word-break: break-word;
+  }
+  table td.sem-quebra { white-space: normal; }
+  table td:last-child { border-bottom: 0; }
+  table td::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+  }
+  table td[colspan] { display: block; text-align: center; }
+  table td[colspan]::before { content: none; }
+
+  /* atalhos da tela inicial em uma coluna */
+  .atalhos { grid-template-columns: 1fr; }
+
+  /* Reposição: cartão compacto, nome como título e dados em 2 colunas */
+  .pagina-reposicao .card p { font-size: 14px; }
+  .pagina-reposicao .card h2 { font-size: 16px; }
+  .pagina-reposicao table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+    padding: 12px;
+  }
+  .pagina-reposicao table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    font-size: 15px;
+  }
+  .pagina-reposicao table td::before {
+    content: attr(data-label);
+    display: block;
+    flex: none;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #64748b;
+  }
+  .pagina-reposicao table td:first-child {
+    grid-column: 1 / -1;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .pagina-reposicao table td:first-child::before { display: none; }
+  .pagina-reposicao table td:last-child:not([colspan]) {
+    font-weight: 700;
+    color: #991b1b;
+  }
+  .pagina-reposicao table td[colspan] { grid-column: 1 / -1; text-align: center; }
+  .pagina-reposicao table td[colspan]::before { display: none; }
+}
