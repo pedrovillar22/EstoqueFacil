@@ -6,6 +6,7 @@
     { href: '/vendas.html', texto: 'Vendas' },
     { href: '/reposicao.html', texto: 'Reposição' },
     { href: '/historico.html', texto: 'Histórico' },
+    { href: '/assistente.html', texto: 'Assistente IA' },
     { href: '/planos.html', texto: 'Planos' },
   ];
 

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstoqueFácil - Assistente de Estoque</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <style>
+    .bloco { margin-bottom: 20px; }
+    .bloco p { margin-top: 0; }
+    .sugestoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .sugestoes button {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 0;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .sugestoes button:hover { background: #cbd5e1; }
+    .linha-pergunta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .linha-pergunta input { flex: 1 1 240px; }
+    .resposta {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .resposta.carregando { opacity: 0.7; font-style: italic; }
+    .titulo-resposta { margin: 0 0 8px; font-size: 14px; opacity: 0.7; }
+    .aviso-ia { font-size: 13px; opacity: 0.7; margin: 12px 0 0; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Assistente de Estoque</h1>
+    <div id="mensagem"></div>
+
+    <div class="card bloco">
+      <h2>Análise automática</h2>
+      <p>A inteligência artificial analisa o estoque da sua empresa e mostra o que repor primeiro, quais produtos estão parados e quais mais vendem.</p>
+      <button type="button" id="botao-analise">Analisar meu estoque</button>
+    </div>
+
+    <div class="card bloco">
+      <h2>Pergunte ao assistente</h2>
+      <p>Faça uma pergunta sobre o estoque e as vendas da sua empresa.</p>
+      <div class="sugestoes" id="sugestoes">
+        <button type="button">O que devo comprar esta semana?</button>
+        <button type="button">Quais produtos não estão vendendo?</button>
+        <button type="button">Qual produto mais vende?</button>
+        <button type="button">Qual produto está mais crítico?</button>
+      </div>
+      <div class="linha-pergunta">
+        <input type="text" id="pergunta" maxlength="300" placeholder="Digite sua pergunta">
+        <button type="button" id="botao-perguntar">Perguntar</button>
+      </div>
+    </div>
+
+    <div class="card bloco" id="area-resposta" style="display: none;">
+      <p class="titulo-resposta" id="titulo-resposta">Resposta do assistente</p>
+      <p class="resposta" id="resposta"></p>
+      <p class="aviso-ia">Resposta gerada por inteligência artificial com base nos dados da sua empresa. Ela pode conter erros, por isso confira as informações antes de decidir.</p>
+    </div>
+  </main>
+
+  <script src="/menu.js"></script>
+  <script>
+    const mensagem = document.getElementById('mensagem');
+    const botaoAnalise = document.getElementById('botao-analise');
+    const botaoPerguntar = document.getElementById('botao-perguntar');
+    const campoPergunta = document.getElementById('pergunta');
+    const areaResposta = document.getElementById('area-resposta');
+    const tituloResposta = document.getElementById('titulo-resposta');
+    const textoResposta = document.getElementById('resposta');
+
+    function bloquear(bloqueado) {
+      botaoAnalise.disabled = bloqueado;
+      botaoPerguntar.disabled = bloqueado;
+    }
+
+    async function pedir(url, corpo, titulo, textoCarregando) {
+      mensagem.textContent = '';
+      mensagem.className = '';
+      bloquear(true);
+
+      areaResposta.style.display = 'block';
+      tituloResposta.textContent = titulo;
+      textoResposta.textContent = textoCarregando;
+      textoResposta.classList.add('carregando');
+
+      try {
+        const resposta = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(corpo || {})
+        });
+
+        if (resposta.status === 401) {
+          window.location.href = '/login.html';
+          return;
+        }
+
+        const dados = await resposta.json();
+        if (!resposta.ok) {
+          areaResposta.style.display = 'none';
+          mensagem.textContent = dados.erro || 'Não foi possível obter a resposta.';
+          mensagem.className = 'erro';
+          return;
+        }
+
+        textoResposta.textContent = dados.resposta;
+      } catch (erro) {
+        areaResposta.style.display = 'none';
+        mensagem.textContent = 'Erro de conexão. Tente novamente.';
+        mensagem.className = 'erro';
+      } finally {
+        textoResposta.classList.remove('carregando');
+        bloquear(false);
+      }
+    }
+
+    botaoAnalise.addEventListener('click', () => {
+      pedir('/api/ia/analise', {}, 'Análise do estoque', 'Analisando o seu estoque...');
+    });
+
+    function perguntar() {
+      const pergunta = campoPergunta.value.trim();
+      if (pergunta.length < 3) {
+        mensagem.textContent = 'Escreva sua pergunta.';
+        mensagem.className = 'erro';
+        return;
+      }
+      pedir('/api/ia/perguntar', { pergunta }, 'Pergunta: ' + pergunta, 'Pensando na resposta...');
+    }
+
+    botaoPerguntar.addEventListener('click', perguntar);
+    campoPergunta.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Enter') perguntar();
+    });
+
+    document.querySelectorAll('#sugestoes button').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        campoPergunta.value = botao.textContent;
+        perguntar();
+      });
+    });
+  </script>
+</body>
+</html>
