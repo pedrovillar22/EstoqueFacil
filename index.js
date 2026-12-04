@@ -95,6 +95,10 @@ app.get('/usuarios.html', exigirLogin, (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'usuarios.html'));
 });
 
+app.get('/assistente.html', exigirLogin, (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'assistente.html'));
+});
+
 app.use('/api/produtos', require('./rotas-produtos'));
 app.use('/api/estoque', require('./rotas-estoque'));
 app.use('/api/vendas', require('./rotas-vendas'));
@@ -107,6 +111,7 @@ app.use('/api/planos', require('./rotas-planos'));
 app.use('/api/recuperacao', require('./rotas-recuperacao'));
 app.use('/api/exportar', require('./rotas-exportar'));
 app.use('/api/estorno', require('./rotas-estorno'));
+app.use('/api/ia', require('./rotas-ia'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(PORT, () => {
