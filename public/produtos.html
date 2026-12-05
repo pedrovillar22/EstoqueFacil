@@ -6,7 +6,6 @@
   <title>EstoqueFácil - Cadastrar produto</title>
   <link rel="stylesheet" href="/estilo.css">
   <style>
-    .container { max-width: 1250px; width: 100%; }
     .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; }
     .grade .dois { grid-column: span 2; }
     .grade .largo { grid-column: 1 / -1; }
@@ -17,6 +16,15 @@
     .campo-erro { border-color: #c0392b !important; background: #fdf2f2; }
     .erro-campo { color: #c0392b; font-size: 13px; margin: 4px 0 0; }
     td.sem-quebra { white-space: nowrap; }
+    a.secundario { font-size: 14px; font-weight: 600; border-radius: 6px; }
+
+    /* Tabela compacta no computador, para caber todas as colunas sem rolar para o lado */
+    @media (min-width: 769px) {
+      .tabela-produtos th { padding: 8px 6px; font-size: 11px; }
+      .tabela-produtos td { padding: 8px 6px; font-size: 13px; }
+      .tabela-produtos .selo { padding: 2px 8px; font-size: 11px; }
+      .tabela-produtos button { padding: 5px 10px; font-size: 13px; }
+    }
 
     .selo {
       display: inline-block;
@@ -170,7 +178,7 @@
       <div id="mensagem-lista"></div>
       <p id="resumo-reposicao" class="resumo-reposicao"></p>
       <div style="overflow-x: auto;">
-        <table>
+        <table class="tabela-produtos">
           <thead>
             <tr><th>Nome</th><th>Descrição</th><th>SKU</th><th>Código de barras</th><th>Categoria</th><th>Quantidade</th><th>Estoque mínimo</th><th>Situação</th><th>Preço unitário</th><th>Preço total</th><th id="th-acoes" style="display: none;">Ações</th></tr>
           </thead>
